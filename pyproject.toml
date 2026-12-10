@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "starmap"
+version = "1.0.0"
+description = "Интерактивная карта звёздного неба: Python-ядро (небесная механика, каталог, CLI-справочник)"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+keywords = ["astronomy", "sky", "constellations", "planets", "moon", "cli"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Astronomy",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+starmap = "starmap.tonight:main"
+
+[tool.setuptools]
+packages = ["starmap"]
+
+[tool.setuptools.package-data]
+starmap = ["data/*.bin", "data/*.json"]
